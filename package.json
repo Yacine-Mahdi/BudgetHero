@@ -19,12 +19,13 @@
     "db:migrate": "pnpm --filter @budgethero/db run migrate",
     "db:deploy": "pnpm --filter @budgethero/db run migrate:deploy",
     "db:studio": "pnpm --filter @budgethero/db run studio",
-    "stack:up": "${COMPOSE:-distrobox-host-exec podman compose} up -d",
+    "stack:up": "${COMPOSE:-distrobox-host-exec podman compose} up -d db rustfs rustfs-init",
     "stack:down": "${COMPOSE:-distrobox-host-exec podman compose} down",
     "stack:logs": "${COMPOSE:-distrobox-host-exec podman compose} logs -f",
-    "stack:app": "${COMPOSE:-distrobox-host-exec podman compose} --profile app up -d --build",
+    "stack:app": "${COMPOSE:-distrobox-host-exec podman compose} up -d --build",
     "stack:ocr": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr up -d --build ocr",
-    "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile app --profile ocr down -v"
+    "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr down -v",
+    "db:psql": "${COMPOSE:-distrobox-host-exec podman compose} exec db psql -U budgethero -d budgethero"
   },
   "devDependencies": {
     "prettier": "^3.3.0"

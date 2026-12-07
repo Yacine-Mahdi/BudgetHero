@@ -29,13 +29,14 @@ Optional, in this order: CSV export, receipts in RustFS (SHA-256), AI advisor, O
 
 ```bash
 pnpm install                      # first run creates pnpm-lock.yaml (commit it)
-pnpm stack:up                     # PostgreSQL + RustFS + receipts bucket (containers)
+pnpm stack:up                     # PostgreSQL + RustFS + receipts bucket only (for pnpm dev)
 pnpm db:migrate --name <name>     # create + apply a Prisma migration (commit prisma/migrations)
 pnpm db:generate                  # regenerate the Prisma client after schema changes
+pnpm db:psql                      # SQL shell in the db container
 pnpm dev                          # Next.js on http://localhost:3000
 pnpm lint && pnpm typecheck && pnpm test
 pnpm --filter @budgethero/web run build
-pnpm stack:app                    # full containerised run (web + migrate + db + rustfs)
+pnpm stack:app                    # the whole app in containers (db, rustfs, migrate, web)
 ```
 
 Containers: Docker or Podman. Use `COMPOSE="docker compose" pnpm stack:up` for Docker.
@@ -53,7 +54,7 @@ apps/web/             Next.js 16 App Router, Tailwind v4, shadcn/ui, Recharts
 packages/db/          Prisma schema, migrations, getPrisma()
 packages/validation/  Zod schemas + money helpers (shared by forms and server)
 services/ocr/         FastAPI OCR stub (optional)
-compose.yaml          db, rustfs, rustfs-init; profiles: app, ocr
+compose.yaml          db, rustfs, bucket bootstrap, migrate, web; profile: ocr
 ```
 
 ## Architecture rules (do not break)
