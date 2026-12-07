@@ -55,6 +55,11 @@ export const signInInput = z.object({
   password: z.string().min(1, "Mot de passe requis."),
 });
 
+export const toggleBanInput = z.object({
+  userId: id,
+  banned: z.enum(["true", "false"]).transform((v) => v === "true"),
+});
+
 export type TransactionInput = z.infer<typeof transactionInput>;
 export type CategoryInput = z.infer<typeof categoryInput>;
 export type GoalInput = z.infer<typeof goalInput>;
@@ -62,3 +67,4 @@ export type PageQuery = z.infer<typeof pageQuery>;
 export type TransactionFilter = z.infer<typeof transactionFilter>;
 export type SignUpInput = z.infer<typeof signUpInput>;
 export type SignInInput = z.infer<typeof signInInput>;
+export type ToggleBanInput = z.infer<typeof toggleBanInput>;
