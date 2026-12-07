@@ -1,14 +1,27 @@
-export default function Home() {
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/session";
+import { Button } from "@/components/ui/button";
+
+export default async function Home() {
+  const user = await getCurrentUser();
+  if (user) redirect("/tableau-de-bord");
+
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="text-3xl font-semibold tracking-tight">BudgetHero</h1>
       <p className="text-muted-foreground">
-        Scaffold OK. Phase 1 is complete once{" "}
-        <a className="underline underline-offset-4" href="/api/health/ready">
-          /api/health/ready
-        </a>{" "}
-        reports the database and the object storage as healthy.
+        Suivez vos dépenses en dinars tunisiens, fixez des objectifs d{"'"}épargne et gardez le
+        contrôle de votre budget.
       </p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button asChild>
+          <Link href="/inscription">Créer un compte</Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="/connexion">Se connecter</Link>
+        </Button>
+      </div>
     </main>
   );
 }
