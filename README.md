@@ -1,0 +1,79 @@
+# BudgetHero
+
+Student expense tracker: transactions, categories, savings goals, interactive charts (Recharts), CSV/PDF
+monthly reports, receipt photos stored in RustFS with a SHA-256 fingerprint (proof of spending), and an AI
+financial advisor.
+
+ENET'Com Sfax, 2e année IDSD, module *Développement Web Dynamique* (2026 – 2027).
+Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Data model: [`docs/erd.png`](docs/erd.png)
+
+## Architecture
+
+```
+Browser ─▶ Next.js (UI, Server Actions, REST /api/v1) ─┬─▶ PostgreSQL   (Prisma)
+                                                       ├─▶ RustFS       (S3 API, private receipts bucket)
+                                                       ├─▶ OCR service  (FastAPI, optional, stateless)
+                                                       └─▶ LLM provider (advisor, optional)
+```
+
+Next.js is the **only** service that touches the database, so every authorization decision lives in one place.
+The OCR service has no database, storage or auth access; it only turns an image into suggested fields.
+
+```
+apps/web/             Next.js (App Router), Tailwind v4, shadcn/ui
+packages/db/          Prisma schema, migrations, lazy client (getPrisma)
+packages/validation/  Zod schemas + money helpers shared by forms and server
+services/ocr/         FastAPI OCR stub (phase 9)
+infra/                Containerfile.web (web + migrator images)
+compose.yaml          db, rustfs, bucket bootstrap; profiles: app, ocr
+scripts/bootstrap.sh  creates .env with generated secrets
+```
+
+## Quick start (development)
+
+Prerequisites: Node 22+, pnpm 10 (`corepack enable`), Podman (or Docker).
+
+```bash
+./scripts/bootstrap.sh            # creates .env with random secrets (git-ignored)
+pnpm install                      # first run creates pnpm-lock.yaml -> commit it
+pnpm stack:up                     # PostgreSQL + RustFS + receipts bucket
+pnpm db:migrate --name init       # first run creates prisma/migrations/ -> commit it
+pnpm dev                          # http://localhost:3000
+```
+
+Check the wiring: `curl localhost:3000/api/health/ready` should return `{"status":"ok","db":"ok","storage":"ok",...}`.
+The RustFS console is at http://localhost:9001 (credentials: `RUSTFS_ACCESS_KEY` / `RUSTFS_SECRET_KEY` in `.env`).
+
+Useful commands: `pnpm stack:logs`, `pnpm stack:down`, `pnpm stack:reset` (also deletes volumes), `pnpm db:studio`,
+`pnpm lint`, `pnpm typecheck`, `pnpm test`.
+
+### Fully containerised run (demo)
+
+```bash
+pnpm stack:app                    # builds the web image, applies migrations, starts the app
+pnpm stack:ocr                    # optional: OCR service, then set FEATURE_OCR=true and OCR_URL=http://ocr:8000
+```
+
+Use Docker instead of Podman with `COMPOSE="docker compose" pnpm stack:up`.
+
+## Conventions
+
+AI coding agents: read [`AGENTS.md`](AGENTS.md).
+
+- **Money** is an integer number of millimes (1 TND = 1000 millimes), never a float. See `packages/validation/src/money.ts`.
+- **Tenant isolation:** every service function takes `userId` first and filters on it. Add a test per entity.
+- **Validation:** one Zod schema, used by the form (client) and by the Server Action / route (server).
+- **Optional features** (OCR, advisor) sit behind `FEATURE_*` flags; the core app must work with both off.
+- **Git:** `main` is always demoable. Work on `feat/<topic>` branches, merge through pull requests,
+  [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `docs:`, `test:`).
+  Small, frequent commits: the history is part of the grade.
+
+## Troubleshooting
+
+- **`pnpm install --frozen-lockfile` fails in the container build:** you have not committed `pnpm-lock.yaml` yet.
+- **`prisma generate` complains about `DATABASE_URL`:** run `./scripts/bootstrap.sh`, or export any placeholder URL.
+- **Rootless Podman and permissions:** the stack uses named volumes only, so no `:Z` or UID mapping is needed.
+  If you later add a bind mount on an SELinux host, append `:Z` to it.
+- **RustFS misbehaves after an update:** it is pre-release software. Pin `RUSTFS_IMAGE` in `.env` to a tag that works for you,
+  and keep your own backup of the bucket and of the database dump.
+- **`depends_on` conditions ignored by `podman-compose`:** run `pnpm stack:up` first, then `pnpm stack:app`.

@@ -1,0 +1,32 @@
+{
+  "name": "budgethero",
+  "private": true,
+  "version": "0.1.0",
+  "description": "BudgetHero - student expense tracker (ENET'Com, Développement Web Dynamique)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @budgethero/web run dev",
+    "build": "pnpm run db:generate && pnpm --filter @budgethero/web run build",
+    "start": "pnpm --filter @budgethero/web run start",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @budgethero/db run generate",
+    "db:migrate": "pnpm --filter @budgethero/db run migrate",
+    "db:deploy": "pnpm --filter @budgethero/db run migrate:deploy",
+    "db:studio": "pnpm --filter @budgethero/db run studio",
+    "stack:up": "${COMPOSE:-distrobox-host-exec podman compose} up -d",
+    "stack:down": "${COMPOSE:-distrobox-host-exec podman compose} down",
+    "stack:logs": "${COMPOSE:-distrobox-host-exec podman compose} logs -f",
+    "stack:app": "${COMPOSE:-distrobox-host-exec podman compose} --profile app up -d --build",
+    "stack:ocr": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr up -d --build ocr",
+    "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile app --profile ocr down -v"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.0"
+  }
+}
