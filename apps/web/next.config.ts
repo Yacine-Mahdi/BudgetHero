@@ -7,7 +7,8 @@ const repoRoot = path.join(process.cwd(), "../..");
 
 // Load the repo-root .env for `next dev` / `next build` (Next only reads apps/web/.env by default).
 // In containers there is no .env file: variables come from compose.yaml.
-loadEnvConfig(repoRoot);
+// forceReload: Next has already loaded apps/web (no .env there) and would return that cached result.
+loadEnvConfig(repoRoot, process.env.NODE_ENV !== "production", undefined, true);
 
 const nextConfig: NextConfig = {
   // Self-contained server bundle for the container image (see infra/Containerfile.web).
