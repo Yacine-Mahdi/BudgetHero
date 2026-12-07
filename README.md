@@ -25,7 +25,7 @@ packages/db/          Prisma schema, migrations, lazy client (getPrisma)
 packages/validation/  Zod schemas + money helpers shared by forms and server
 services/ocr/         FastAPI OCR stub (phase 9)
 infra/                Containerfile.web (web + migrator images)
-compose.yaml          db, rustfs, bucket bootstrap; profiles: app, ocr
+compose.yaml          db, rustfs, bucket bootstrap, migrate, web; profile: ocr
 scripts/bootstrap.sh  creates .env with generated secrets
 ```
 
@@ -44,17 +44,20 @@ pnpm dev                          # http://localhost:3000
 Check the wiring: `curl localhost:3000/api/health/ready` should return `{"status":"ok","db":"ok","storage":"ok",...}`.
 The RustFS console is at http://localhost:9001 (credentials: `RUSTFS_ACCESS_KEY` / `RUSTFS_SECRET_KEY` in `.env`).
 
-Useful commands: `pnpm stack:logs`, `pnpm stack:down`, `pnpm stack:reset` (also deletes volumes), `pnpm db:studio`,
-`pnpm lint`, `pnpm typecheck`, `pnpm test`.
+Useful commands: `pnpm stack:logs`, `pnpm stack:down`, `pnpm stack:reset` (also deletes volumes), `pnpm db:psql`,
+`pnpm db:studio`, `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
 ### Fully containerised run (demo)
 
+`./scripts/bootstrap.sh` (once), then `pnpm stack:app` starts everything (database, RustFS, bucket, migrations,
+web app) at http://localhost:3000.
+
 ```bash
-pnpm stack:app                    # builds the web image, applies migrations, starts the app
+pnpm stack:app                    # db + rustfs + bucket + migrate + web, one command
 pnpm stack:ocr                    # optional: OCR service, then set FEATURE_OCR=true and OCR_URL=http://ocr:8000
 ```
 
-Use Docker instead of Podman with `COMPOSE="docker compose" pnpm stack:up`.
+`COMPOSE="docker compose"` switches to Docker.
 
 ## Conventions
 
