@@ -99,6 +99,7 @@ services:
       S3_SECRET_KEY: ${RUSTFS_SECRET_KEY}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?run ./scripts/bootstrap.sh to create .env}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       FEATURE_OCR: ${FEATURE_OCR:-false}
       FEATURE_ADVISOR: ${FEATURE_ADVISOR:-false}
       OCR_URL: ${OCR_URL:-}
