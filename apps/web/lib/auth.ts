@@ -4,6 +4,7 @@ import { getPrisma } from "@budgethero/db";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { createDefaultCategories } from "@/lib/services/categories";
 
 // OWASP minimum for Argon2id: 19 MiB memory, 2 iterations, 1 lane.
 // @node-rs/argon2 uses Argon2id by default.
@@ -34,6 +35,10 @@ export const auth = betterAuth({
           const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
           const role = adminEmail && user.email.toLowerCase() === adminEmail ? "ADMIN" : "USER";
           return { data: { ...user, role } };
+        },
+        // Every new account starts with a few categories, so it is usable at once.
+        after: async (user) => {
+          await createDefaultCategories(user.id);
         },
       },
     },
