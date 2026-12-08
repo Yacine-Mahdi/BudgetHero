@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
   // Workspace packages are shipped as TypeScript source.
   transpilePackages: ["@budgethero/db", "@budgethero/validation"],
   poweredByHeader: false,
+  experimental: {
+    // Receipts are uploaded through a Server Action: allow 5 MB files (+ form overhead).
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   async headers() {
     return [
       {

@@ -2,6 +2,7 @@ import { getPrisma } from "@budgethero/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { deleteCategory, getCategory, listCategories, updateCategory } from "./categories";
 import { deleteGoal, getGoal, listGoals, updateGoal } from "./goals";
+import { attachReceipt, removeReceipt } from "./receipts";
 import {
   createTransaction,
   deleteTransaction,
@@ -79,6 +80,12 @@ describe("tenant isolation", () => {
 
   it("refuses a transaction that points to another user's category", async () => {
     await expect(createTransaction(bob, txInput(aliceCategory))).rejects.toThrow("Catégorie introuvable.");
+  });
+
+  it("refuses to attach or remove a receipt on another user's transaction", async () => {
+    const file = new File([new Uint8Array([1, 2, 3])], "recu.png", { type: "image/png" });
+    await expect(attachReceipt(bob, aliceTransaction, file)).rejects.toThrow("Transaction introuvable.");
+    await expect(removeReceipt(bob, aliceTransaction)).rejects.toThrow("Transaction introuvable.");
   });
 });
 

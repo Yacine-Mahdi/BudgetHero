@@ -4,6 +4,7 @@ import { UserError } from "@/lib/services/errors";
 /** What a form's Server Action returns to the page (useActionState). */
 export type ActionState = {
   error?: string;
+  message?: string; // success text to show, e.g. after an integrity check
   fieldErrors?: Record<string, string[] | undefined>;
 };
 

@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
+import { ReceiptCard } from "@/components/transactions/receipt-card";
 import { TransactionForm } from "@/components/transactions/transaction-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { millimesToInput, toIsoDate } from "@/lib/format";
 import { listCategories } from "@/lib/services/categories";
+import { getReceipt } from "@/lib/services/receipts";
 import { getTransaction } from "@/lib/services/transactions";
 import { requireUser } from "@/lib/session";
 import { updateTransactionAction } from "../actions";
@@ -16,6 +18,7 @@ export default async function EditTransactionPage({ params }: { params: Promise<
     listCategories(user.id),
   ]);
   if (!transaction) notFound();
+  const receipt = transaction.receiptId ? await getReceipt(user.id, transaction.receiptId) : null;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -39,6 +42,7 @@ export default async function EditTransactionPage({ params }: { params: Promise<
           />
         </CardContent>
       </Card>
+      <ReceiptCard transactionId={transaction.id} receipt={receipt} />
     </div>
   );
 }

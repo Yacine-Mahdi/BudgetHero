@@ -90,3 +90,18 @@ export const toggleBanInput = z.object({
 export type SignUpInput = z.infer<typeof signUpInput>;
 export type SignInInput = z.infer<typeof signInInput>;
 export type ToggleBanInput = z.infer<typeof toggleBanInput>;
+
+// --- Receipts ----------------------------------------------------------------
+
+export const RECEIPT_MAX_BYTES = 5 * 1024 * 1024;
+export const RECEIPT_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+/** The uploaded file (checked in the browser and again on the server). SVG is refused: it can contain scripts. */
+export const receiptInput = z.object({
+  transactionId: z.string().min(1),
+  file: z
+    .file("Choisissez un fichier.")
+    .min(1, "Choisissez un fichier.")
+    .max(RECEIPT_MAX_BYTES, "5 Mo maximum.")
+    .mime(RECEIPT_MIME_TYPES, "Format accepté : JPEG, PNG, WebP ou PDF."),
+});
