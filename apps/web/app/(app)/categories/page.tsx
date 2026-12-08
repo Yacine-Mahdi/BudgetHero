@@ -31,7 +31,7 @@ export default async function CategoriesPage() {
             <TableRow>
               <TableHead>Nom</TableHead>
               <TableHead>Type</TableHead>
-              <TableHead className="text-right">Transactions</TableHead>
+              <TableHead className="hidden text-right sm:table-cell">Transactions</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -56,7 +56,7 @@ export default async function CategoriesPage() {
                     </span>
                   </TableCell>
                   <TableCell>{category.kind === "INCOME" ? "Revenu" : "Dépense"}</TableCell>
-                  <TableCell className="text-right">{category._count.transactions}</TableCell>
+                  <TableCell className="hidden text-right sm:table-cell">{category._count.transactions}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap items-center gap-1">
                       <Button asChild variant="ghost" size="sm">
