@@ -3,6 +3,7 @@
 #   pnpm stack:app  : db + rustfs + bucket + migrate + web (the whole app, one command)
 #   pnpm stack:up   : only db + rustfs + bucket, then run Next.js on the host with `pnpm dev`
 #   pnpm stack:ocr  : + ocr (optional FastAPI OCR service)
+#   pnpm stack:seed : demo data (optional)
 #
 # Named volumes only (no bind mounts), so rootless Podman / SELinux need no :Z or UID tweaks.
 
@@ -122,6 +123,23 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+
+  # One-shot, optional: demo accounts and 6 months of transactions (pnpm stack:seed).
+  seed:
+    profiles: ["seed"]
+    build:
+      context: .
+      dockerfile: infra/Containerfile.web
+      target: seeder
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-budgethero}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-budgethero}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   ocr:
     profiles: ["ocr"]

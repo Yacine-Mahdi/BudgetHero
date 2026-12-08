@@ -54,8 +54,18 @@ web app) at http://localhost:3000.
 
 ```bash
 pnpm stack:app                    # db + rustfs + bucket + migrate + web, one command
+pnpm stack:seed                   # optional: demo accounts and 6 months of transactions
 pnpm stack:ocr                    # optional: OCR service, then set FEATURE_OCR=true and OCR_URL=http://ocr:8000
 ```
+
+Demo data — on the host instead run `pnpm seed` (needs `pnpm stack:up` first):
+
+| Account | Role | Password |
+|---|---|---|
+| the address in `ADMIN_EMAIL` | Administrateur | `BudgetHero2026!` |
+| `etudiant@budgethero.tn` | Utilisateur | `BudgetHero2026!` |
+
+`pnpm stack:seed` is safe to re-run: it recreates those two accounts and their 6 months of transactions.
 
 `COMPOSE="docker compose"` switches to Docker.
 
