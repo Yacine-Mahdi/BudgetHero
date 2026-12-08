@@ -34,12 +34,12 @@ export async function createGoal(userId: string, input: GoalInput) {
 // updateMany with userId in the filter: another user's id simply matches nothing.
 export async function updateGoal(userId: string, id: string, input: GoalInput) {
   const { count } = await getPrisma().savingsGoal.updateMany({ where: { id, userId }, data: toData(input) });
-  if (count === 0) throw new UserError("Objectif introuvable.");
+  if (count === 0) throw new UserError("Objectif introuvable.", 404);
 }
 
 export async function deleteGoal(userId: string, id: string) {
   const { count } = await getPrisma().savingsGoal.deleteMany({ where: { id, userId } });
-  if (count === 0) throw new UserError("Objectif introuvable.");
+  if (count === 0) throw new UserError("Objectif introuvable.", 404);
 }
 
 /** Progress in percent, capped at 100, for the progress bar. */
