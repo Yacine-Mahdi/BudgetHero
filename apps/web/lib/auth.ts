@@ -4,6 +4,7 @@ import { getPrisma } from "@budgethero/db";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { bearer } from "better-auth/plugins";
 import { createDefaultCategories } from "@/lib/services/categories";
 
 // OWASP minimum for Argon2id: 19 MiB memory, 2 iterations, 1 lane.
@@ -56,6 +57,7 @@ export const auth = betterAuth({
       },
     },
   },
-  // Lets Server Actions set the session cookie.
-  plugins: [nextCookies()],
+  // bearer: REST API clients can send "Authorization: Bearer <token>" instead of the cookie.
+  // nextCookies: lets Server Actions set the session cookie. It must stay last (Better Auth warns otherwise).
+  plugins: [bearer(), nextCookies()],
 });

@@ -76,10 +76,10 @@ export async function createTransaction(userId: string, input: TransactionInput)
 export async function updateTransaction(userId: string, id: string, input: TransactionInput) {
   await assertOwnCategory(userId, input.categoryId);
   const { count } = await getPrisma().transaction.updateMany({ where: { id, userId }, data: toData(input) });
-  if (count === 0) throw new UserError("Transaction introuvable.");
+  if (count === 0) throw new UserError("Transaction introuvable.", 404);
 }
 
 export async function deleteTransaction(userId: string, id: string) {
   const { count } = await getPrisma().transaction.deleteMany({ where: { id, userId } });
-  if (count === 0) throw new UserError("Transaction introuvable.");
+  if (count === 0) throw new UserError("Transaction introuvable.", 404);
 }
