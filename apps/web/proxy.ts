@@ -10,4 +10,6 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/tableau-de-bord/:path*", "/admin/:path*"] };
+export const config = {
+  matcher: ["/tableau-de-bord/:path*", "/categories/:path*", "/admin/:path*"],
+};
