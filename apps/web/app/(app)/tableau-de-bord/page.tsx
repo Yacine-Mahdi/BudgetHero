@@ -53,20 +53,26 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Bonjour {user.name}</h1>
-        <nav aria-label="Choix du mois" className="flex items-center gap-2">
-          <Button asChild variant="outline" size="sm">
-            <Link href={`?mois=${addMonths(month, -1)}`} aria-label="Mois précédent">
-              ‹
-            </Link>
+        <h1 className="text-2xl font-semibold">Tableau de bord</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <nav aria-label="Choix du mois" className="flex items-center gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link href={`?mois=${addMonths(month, -1)}`} aria-label="Mois précédent">
+                ‹
+              </Link>
+            </Button>
+            <span className="min-w-36 text-center font-medium capitalize">{monthLabel(month)}</span>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`?mois=${addMonths(month, 1)}`} aria-label="Mois suivant">
+                ›
+              </Link>
+            </Button>
+          </nav>
+          {/* The most frequent task, one click from the first screen. */}
+          <Button asChild>
+            <Link href="/transactions/nouvelle">Nouvelle transaction</Link>
           </Button>
-          <span className="min-w-36 text-center font-medium capitalize">{monthLabel(month)}</span>
-          <Button asChild variant="outline" size="sm">
-            <Link href={`?mois=${addMonths(month, 1)}`} aria-label="Mois suivant">
-              ›
-            </Link>
-          </Button>
-        </nav>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
