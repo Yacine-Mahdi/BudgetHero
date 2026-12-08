@@ -159,7 +159,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   <span>{goal.name}</span>
                   <span className="text-muted-foreground">{goalProgress(goal)} %</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div
+                  role="progressbar"
+                  aria-valuenow={goalProgress(goal)}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progression de ${goal.name}`}
+                  className="h-2 overflow-hidden rounded-full bg-muted"
+                >
                   <div className="h-full bg-primary" style={{ width: `${goalProgress(goal)}%` }} />
                 </div>
               </div>

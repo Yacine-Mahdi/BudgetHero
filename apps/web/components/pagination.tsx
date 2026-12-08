@@ -27,21 +27,31 @@ export function Pagination({
     return `?${params.toString()}`;
   }
 
+  // On the first or last page the button is a real disabled <button>, not a link:
+  // a link stays reachable with the keyboard even when it looks disabled.
   return (
     <nav aria-label="Pagination" className="flex items-center justify-between gap-2">
-      <Button asChild variant="outline" size="sm" className={page <= 1 ? "pointer-events-none opacity-50" : ""}>
-        <Link href={hrefFor(page - 1)} aria-disabled={page <= 1}>
+      {page <= 1 ? (
+        <Button variant="outline" size="sm" disabled>
           Précédent
-        </Link>
-      </Button>
+        </Button>
+      ) : (
+        <Button asChild variant="outline" size="sm">
+          <Link href={hrefFor(page - 1)}>Précédent</Link>
+        </Button>
+      )}
       <span className="text-sm text-muted-foreground">
         Page {page} sur {pageCount}
       </span>
-      <Button asChild variant="outline" size="sm" className={page >= pageCount ? "pointer-events-none opacity-50" : ""}>
-        <Link href={hrefFor(page + 1)} aria-disabled={page >= pageCount}>
+      {page >= pageCount ? (
+        <Button variant="outline" size="sm" disabled>
           Suivant
-        </Link>
-      </Button>
+        </Button>
+      ) : (
+        <Button asChild variant="outline" size="sm">
+          <Link href={hrefFor(page + 1)}>Suivant</Link>
+        </Button>
+      )}
     </nav>
   );
 }
