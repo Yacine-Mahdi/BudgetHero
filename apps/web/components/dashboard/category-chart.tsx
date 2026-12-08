@@ -16,7 +16,9 @@ export function CategoryChart({ data, from, to }: { data: Slice[]; from: string;
 
   return (
     <ChartContainer config={config} className="mx-auto aspect-square h-64">
-      <PieChart>
+      {/* No keyboard layer: the "Dépenses par catégorie" list under the chart has the same data and
+          the same drill-down links, for keyboard and screen reader users. */}
+      <PieChart accessibilityLayer={false}>
         <ChartTooltip
           content={
             <ChartTooltipContent
@@ -35,6 +37,7 @@ export function CategoryChart({ data, from, to }: { data: Slice[]; from: string;
           dataKey="total"
           nameKey="id"
           innerRadius={60}
+          rootTabIndex={-1}
           className="cursor-pointer"
           onClick={(_slice, index) => {
             router.push(`/transactions?categoryId=${data[index].id}&from=${from}&to=${to}`);
