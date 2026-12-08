@@ -32,6 +32,10 @@ FROM deps AS migrator
 COPY packages/db packages/db
 CMD ["pnpm", "--filter", "@budgethero/db", "run", "migrate:deploy"]
 
+# ---- seeder: one-shot demo data (pnpm stack:seed) ----
+FROM build AS seeder
+CMD ["pnpm", "--filter", "@budgethero/web", "run", "seed"]
+
 # ---- runner: Next.js standalone output ---------------------------------------
 FROM docker.io/library/node:22-slim AS runner
 ENV NODE_ENV=production \

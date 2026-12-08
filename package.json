@@ -24,7 +24,9 @@
     "stack:logs": "${COMPOSE:-distrobox-host-exec podman compose} logs -f",
     "stack:app": "${COMPOSE:-distrobox-host-exec podman compose} up -d --build",
     "stack:ocr": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr up -d --build ocr",
-    "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr down -v",
+    "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr --profile seed down -v",
+    "stack:seed": "${COMPOSE:-distrobox-host-exec podman compose} --profile seed run --rm --build seed",
+    "seed": "pnpm --filter @budgethero/web run seed",
     "db:psql": "${COMPOSE:-distrobox-host-exec podman compose} exec db psql -U budgethero -d budgethero"
   },
   "devDependencies": {
