@@ -14,12 +14,15 @@ export function Filters({ filter, categories }: Props) {
   return (
     <form
       method="get"
-      // lg: the search gets more room and the buttons only the width they need (no overflow).
-      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]"
+      // Phones and tablets: two columns (search and buttons take a full row), so the list starts on the
+      // first screen. lg: one row, the search gets more room and the buttons only the width they need.
+      className="grid grid-cols-2 gap-3 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto] lg:gap-4"
     >
-      <Field id="q" label="Recherche">
-        <Input id="q" name="q" placeholder="Commerçant ou note" defaultValue={filter.q ?? ""} maxLength={100} />
-      </Field>
+      <div className="col-span-2 lg:col-span-1">
+        <Field id="q" label="Recherche">
+          <Input id="q" name="q" placeholder="Commerçant ou note" defaultValue={filter.q ?? ""} maxLength={100} />
+        </Field>
+      </div>
 
       <Field id="kind" label="Type">
         <select id="kind" name="kind" defaultValue={filter.kind ?? ""} className={selectClassName}>
@@ -48,7 +51,7 @@ export function Filters({ filter, categories }: Props) {
         <Input id="to" name="to" type="date" defaultValue={filter.to ?? ""} />
       </Field>
 
-      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
+      <div className="col-span-2 flex items-end gap-2 lg:col-span-1">
         <Button type="submit">Filtrer</Button>
         <Button asChild variant="outline">
           <Link href="/transactions">Réinitialiser</Link>
