@@ -59,7 +59,40 @@ export default async function TransactionsPage({
         {total} transaction{total === 1 ? "" : "s"}
       </p>
 
-      <div className="overflow-x-auto rounded-md border">
+      {/* Phones: one compact row per transaction, so the amount is always visible.
+          From sm: the full table below. Both read the same `items`. */}
+      <ul className="divide-y rounded-md border bg-background sm:hidden">
+        {items.length === 0 ? (
+          <li className="p-3 text-sm text-muted-foreground">Aucune transaction trouvée.</li>
+        ) : (
+          items.map((item) => (
+            <li key={item.id} className="flex items-center gap-3 p-3">
+              <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ backgroundColor: item.category.color }} />
+              <Link href={`/transactions/${item.id}`} className="min-w-0 flex-1">
+                <span className="block truncate font-medium">
+                  {item.merchant || item.note || item.category.name}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {formatDate(item.occurredOn)} · {item.category.name}
+                  {item.receiptId && " · justificatif"}
+                </span>
+              </Link>
+              <div className="flex flex-col items-end">
+                <span className={`text-sm whitespace-nowrap ${item.kind === "INCOME" ? "text-green-700" : ""}`}>
+                  {item.kind === "INCOME" ? "+" : "−"} {formatTnd(item.amountMillimes)}
+                </span>
+                <DeleteForm
+                  id={item.id}
+                  action={deleteTransactionAction}
+                  confirmText={`Supprimer la transaction du ${formatDate(item.occurredOn)} ?`}
+                />
+              </div>
+            </li>
+          ))
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-md border sm:block">
         <Table>
           <TableHeader>
             <TableRow>

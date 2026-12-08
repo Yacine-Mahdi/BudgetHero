@@ -12,7 +12,11 @@ type Props = {
 /** A plain GET form: the filters live in the URL, so a filtered list can be bookmarked. */
 export function Filters({ filter, categories }: Props) {
   return (
-    <form method="get" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+    <form
+      method="get"
+      // lg: the search gets more room and the buttons only the width they need (no overflow).
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]"
+    >
       <Field id="q" label="Recherche">
         <Input id="q" name="q" placeholder="Commerçant ou note" defaultValue={filter.q ?? ""} maxLength={100} />
       </Field>
@@ -44,7 +48,7 @@ export function Filters({ filter, categories }: Props) {
         <Input id="to" name="to" type="date" defaultValue={filter.to ?? ""} />
       </Field>
 
-      <div className="flex items-end gap-2">
+      <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
         <Button type="submit">Filtrer</Button>
         <Button asChild variant="outline">
           <Link href="/transactions">Réinitialiser</Link>
