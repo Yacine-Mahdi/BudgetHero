@@ -13,8 +13,23 @@ jobs:
   web:
     name: Lint, typecheck, test, build
     runs-on: ubuntu-latest
+    # The tenant-isolation tests need a real PostgreSQL.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
     env:
-      # prisma.config.ts reads this even for `prisma generate`; no DB is contacted in CI.
+      # prisma.config.ts reads this even for `prisma generate`.
       DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -28,6 +43,7 @@ jobs:
       - run: pnpm run db:generate
       - run: pnpm run lint
       - run: pnpm run typecheck
+      - run: pnpm run db:deploy
       - run: pnpm run test
       - run: pnpm --filter @budgethero/web run build
 
