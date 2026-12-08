@@ -3,7 +3,7 @@ import { parseTnd } from "./money";
 
 // One set of schemas, used by the forms (client) AND the Server Actions / API routes (server).
 
-export const transactionKind = z.enum(["EXPENSE", "INCOME"]);
+export const transactionKind = z.enum(["EXPENSE", "INCOME"], "Type invalide (EXPENSE ou INCOME).");
 
 const id = z.string().min(1);
 
@@ -19,7 +19,7 @@ const optionalText = (max: number) =>
  * An amount typed in dinars ("12,5", "12.500", "12") turned into an integer number of millimes.
  * Forms and the REST API both send text, so the same rule applies everywhere.
  */
-const tndAmount = z.string().transform((value, ctx) => {
+const tndAmount = z.string("Montant requis.").transform((value, ctx) => {
   try {
     return parseTnd(value);
   } catch {
@@ -33,19 +33,19 @@ export const transactionInput = z.object({
   kind: transactionKind,
   amount: positiveTnd,
   occurredOn: isoDate,
-  categoryId: id.or(z.literal("")).refine((v) => v !== "", "Choisissez une catégorie."),
+  categoryId: z.string("Choisissez une catégorie.").min(1, "Choisissez une catégorie."),
   merchant: optionalText(120),
   note: optionalText(500),
 });
 
 export const categoryInput = z.object({
-  name: z.string().trim().min(1, "Nom requis.").max(40, "40 caractères maximum."),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Couleur invalide (ex. #1f4e79)."),
+  name: z.string("Nom requis.").trim().min(1, "Nom requis.").max(40, "40 caractères maximum."),
+  color: z.string("Couleur requise.").regex(/^#[0-9a-fA-F]{6}$/, "Couleur invalide (ex. #1f4e79)."),
   kind: transactionKind.default("EXPENSE"),
 });
 
 export const goalInput = z.object({
-  name: z.string().trim().min(1, "Nom requis.").max(80, "80 caractères maximum."),
+  name: z.string("Nom requis.").trim().min(1, "Nom requis.").max(80, "80 caractères maximum."),
   target: positiveTnd,
   saved: z.preprocess((v) => (v === "" || v === undefined ? "0" : v), tndAmount),
   deadline: optionalDate,
