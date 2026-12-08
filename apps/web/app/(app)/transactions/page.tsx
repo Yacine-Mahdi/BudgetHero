@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Paperclip } from "lucide-react";
 import { formatTnd, transactionFilter } from "@budgethero/validation";
 import { DeleteForm } from "@/components/forms/delete-form";
@@ -13,7 +14,7 @@ import { listTransactions } from "@/lib/services/transactions";
 import { requireUser } from "@/lib/session";
 import { deleteTransactionAction } from "./actions";
 
-/** The current filters as a query string, without the page number (for the CSV export link). */
+/** The current filters as a query string, without the page number (CSV export link, empty state, redirect). */
 function exportQuery(params: Record<string, string | string[] | undefined>) {
   const query = new URLSearchParams();
   for (const key of ["q", "kind", "categoryId", "from", "to"]) {
@@ -39,6 +40,16 @@ export default async function TransactionsPage({
     listCategories(user.id),
   ]);
 
+  // A page number past the end (old bookmark, typed URL) goes to the last page instead of an empty list.
+  const query = exportQuery(params);
+  if (pageCount > 0 && page > pageCount) {
+    redirect(`/transactions?${query ? `${query}&` : ""}page=${pageCount}`);
+  }
+  // No filter and no result: the user has no transaction yet, so say so and offer the first step.
+  const emptyText = query
+    ? "Aucune transaction ne correspond aux filtres."
+    : "Aucune transaction pour l'instant.";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -46,7 +57,7 @@ export default async function TransactionsPage({
         <div className="flex flex-wrap gap-2">
           {/* Same filters as the list: the export contains exactly what is shown (all pages). */}
           <Button asChild variant="outline">
-            <a href={`/api/v1/transactions/export?${exportQuery(params)}`} download>
+            <a href={`/api/v1/transactions/export?${query}`} download>
               Exporter en CSV
             </a>
           </Button>
@@ -66,7 +77,14 @@ export default async function TransactionsPage({
           From sm: the full table below. Both read the same `items`. */}
       <ul className="divide-y rounded-md border bg-background sm:hidden">
         {items.length === 0 ? (
-          <li className="p-3 text-sm text-muted-foreground">Aucune transaction trouvée.</li>
+          <li className="p-3 text-sm text-muted-foreground">
+            {emptyText}{" "}
+            {!query && (
+              <Link href="/transactions/nouvelle" className="text-foreground underline underline-offset-4">
+                Ajouter la première
+              </Link>
+            )}
+          </li>
         ) : (
           items.map((item) => (
             <li key={item.id} className="flex items-center gap-3 p-3">
@@ -110,7 +128,12 @@ export default async function TransactionsPage({
             {items.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={5} className="text-muted-foreground">
-                  Aucune transaction trouvée.
+                  {emptyText}{" "}
+                  {!query && (
+                    <Link href="/transactions/nouvelle" className="text-foreground underline underline-offset-4">
+                      Ajouter la première
+                    </Link>
+                  )}
                 </TableCell>
               </TableRow>
             ) : (
