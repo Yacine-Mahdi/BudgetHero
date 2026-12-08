@@ -83,3 +83,12 @@ export async function deleteTransaction(userId: string, id: string) {
   const { count } = await getPrisma().transaction.deleteMany({ where: { id, userId } });
   if (count === 0) throw new UserError("Transaction introuvable.", 404);
 }
+
+/** Every transaction matching the filter (no pagination), for the CSV export. */
+export async function listTransactionsForExport(userId: string, filter: TransactionFilter) {
+  return getPrisma().transaction.findMany({
+    where: buildWhere(userId, filter),
+    include: { category: { select: { name: true } } },
+    orderBy: [{ occurredOn: "asc" }, { createdAt: "asc" }],
+  });
+}
