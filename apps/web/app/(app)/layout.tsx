@@ -16,6 +16,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/tableau-de-bord" className="text-muted-foreground hover:text-foreground">
               Tableau de bord
             </Link>
+            <Link href="/categories" className="text-muted-foreground hover:text-foreground">
+              Catégories
+            </Link>
             {user.role === "ADMIN" ? (
               <Link
                 href="/admin/utilisateurs"
