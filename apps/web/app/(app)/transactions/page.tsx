@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Paperclip } from "lucide-react";
 import { formatTnd, transactionFilter } from "@budgethero/validation";
@@ -21,6 +22,8 @@ function exportQuery(params: Record<string, string | string[] | undefined>) {
   }
   return query.toString();
 }
+
+export const metadata: Metadata = { title: "Transactions" };
 
 export default async function TransactionsPage({
   searchParams,

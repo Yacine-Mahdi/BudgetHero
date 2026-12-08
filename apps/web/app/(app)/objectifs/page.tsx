@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { formatTnd } from "@budgethero/validation";
 import { DeleteForm } from "@/components/forms/delete-form";
@@ -8,6 +9,8 @@ import { formatDate } from "@/lib/format";
 import { goalProgress, listGoals } from "@/lib/services/goals";
 import { requireUser } from "@/lib/session";
 import { createGoalAction, deleteGoalAction } from "./actions";
+
+export const metadata: Metadata = { title: "Objectifs" };
 
 export default async function GoalsPage() {
   const user = await requireUser();
