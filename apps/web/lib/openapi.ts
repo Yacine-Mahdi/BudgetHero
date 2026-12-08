@@ -75,6 +75,20 @@ export const openApiSpec = {
         responses: { "201": { description: "La transaction créée" }, "400": errors["400"], "401": errors["401"] },
       },
     },
+    "/transactions/export": {
+      get: {
+        summary: "Exporter les transactions filtrées en CSV",
+        description: "Mêmes filtres que la liste, sans pagination. Séparateur « ; », encodage UTF-8 avec BOM.",
+        parameters: [
+          { name: "q", in: "query", description: "Texte cherché dans le commerçant et la note", schema: { type: "string" } },
+          { name: "kind", in: "query", schema: { type: "string", enum: ["EXPENSE", "INCOME"] } },
+          { name: "categoryId", in: "query", schema: { type: "string" } },
+          { name: "from", in: "query", description: "Date de début incluse", schema: { type: "string", format: "date" } },
+          { name: "to", in: "query", description: "Date de fin incluse", schema: { type: "string", format: "date" } },
+        ],
+        responses: { "200": { description: "Fichier CSV (text/csv)" }, "401": errors["401"] },
+      },
+    },
     "/transactions/{id}": {
       get: { summary: "Lire une transaction", parameters: [idParam], responses: { "200": { description: "La transaction" }, "401": errors["401"], "404": errors["404"] } },
       put: {

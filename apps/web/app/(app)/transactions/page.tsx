@@ -11,6 +11,16 @@ import { listTransactions } from "@/lib/services/transactions";
 import { requireUser } from "@/lib/session";
 import { deleteTransactionAction } from "./actions";
 
+/** The current filters as a query string, without the page number (for the CSV export link). */
+function exportQuery(params: Record<string, string | string[] | undefined>) {
+  const query = new URLSearchParams();
+  for (const key of ["q", "kind", "categoryId", "from", "to"]) {
+    const value = params[key];
+    if (typeof value === "string" && value) query.set(key, value);
+  }
+  return query.toString();
+}
+
 export default async function TransactionsPage({
   searchParams,
 }: {
@@ -29,9 +39,17 @@ export default async function TransactionsPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Transactions</h1>
-        <Button asChild>
-          <Link href="/transactions/nouvelle">Nouvelle transaction</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {/* Same filters as the list: the export contains exactly what is shown (all pages). */}
+          <Button asChild variant="outline">
+            <a href={`/api/v1/transactions/export?${exportQuery(params)}`} download>
+              Exporter en CSV
+            </a>
+          </Button>
+          <Button asChild>
+            <Link href="/transactions/nouvelle">Nouvelle transaction</Link>
+          </Button>
+        </div>
       </div>
 
       <Filters filter={filter} categories={categories} />
