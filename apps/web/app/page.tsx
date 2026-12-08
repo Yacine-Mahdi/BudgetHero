@@ -22,6 +22,12 @@ export default async function Home() {
           <Link href="/connexion">Se connecter</Link>
         </Button>
       </div>
+      <Link
+        href="/api-docs"
+        className="text-sm text-muted-foreground underline underline-offset-4"
+      >
+        Documentation de l&apos;API REST
+      </Link>
     </main>
   );
 }
