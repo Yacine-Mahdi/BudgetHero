@@ -17,3 +17,13 @@ export function millimesToInput(millimes: number) {
   const rest = String(millimes % MILLIMES_PER_TND).padStart(3, "0");
   return `${dinars}.${rest}`;
 }
+
+/**
+ * Today's date in Tunisia, as "2026-12-08". `new Date().toISOString()` gives the UTC day,
+ * which is still yesterday between 00:00 and 01:00 in Tunis (UTC+1). The fixed time zone also
+ * gives the same value on the server and in the browser (no hydration mismatch).
+ */
+export function todayInTunis() {
+  // The en-CA locale formats dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Tunis" }).format(new Date());
+}

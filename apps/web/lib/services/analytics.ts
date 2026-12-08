@@ -1,5 +1,6 @@
 import "server-only";
 import { getPrisma } from "@budgethero/db";
+import { todayInTunis } from "@/lib/format";
 
 /** "2026-12" -> first day of that month and first day of the next one (UTC, like the DATE column). */
 export function monthRange(month: string) {
@@ -9,7 +10,7 @@ export function monthRange(month: string) {
 
 /** The current month as "YYYY-MM". */
 export function currentMonth() {
-  return new Date().toISOString().slice(0, 7);
+  return todayInTunis().slice(0, 7); // "2026-12"
 }
 
 /** "2026-12", -1 -> "2026-11" */
