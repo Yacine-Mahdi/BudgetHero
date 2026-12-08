@@ -8,6 +8,7 @@ import { useValidatedAction } from "@/components/forms/use-validated-action";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ActionState } from "@/lib/action-state";
+import { todayInTunis } from "@/lib/format";
 
 type Kind = "EXPENSE" | "INCOME";
 
@@ -63,7 +64,7 @@ export function TransactionForm({ action, categories, transaction }: Props) {
           id="occurredOn"
           name="occurredOn"
           type="date"
-          defaultValue={transaction?.occurredOn ?? new Date().toISOString().slice(0, 10)}
+          defaultValue={transaction?.occurredOn ?? todayInTunis()}
         />
       </Field>
 
