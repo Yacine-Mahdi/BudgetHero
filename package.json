@@ -27,7 +27,8 @@
     "stack:reset": "${COMPOSE:-distrobox-host-exec podman compose} --profile ocr --profile seed down -v",
     "stack:seed": "${COMPOSE:-distrobox-host-exec podman compose} --profile seed run --rm --build seed",
     "seed": "pnpm --filter @budgethero/web run seed",
-    "db:psql": "${COMPOSE:-distrobox-host-exec podman compose} exec db psql -U budgethero -d budgethero"
+    "db:psql": "${COMPOSE:-distrobox-host-exec podman compose} exec db psql -U budgethero -d budgethero",
+    "db:dump": "mkdir -p database && ${COMPOSE:-distrobox-host-exec podman compose} exec -T db pg_dump -U budgethero -d budgethero --no-owner --no-privileges --exclude-table-data=sessions --exclude-table-data=verifications > database/budgethero.sql"
   },
   "devDependencies": {
     "prettier": "^3.3.0"

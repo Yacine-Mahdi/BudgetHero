@@ -1,11 +1,26 @@
 # BudgetHero
 
-Student expense tracker: transactions, categories, savings goals, interactive charts (Recharts), CSV/PDF
-monthly reports, receipt photos stored in RustFS with a SHA-256 fingerprint (proof of spending), and an AI
-financial advisor.
+Personal budget tracker in Tunisian dinars: transactions, categories, savings goals, interactive charts (Recharts),
+search / filters / pagination, a documented REST API, CSV export, and receipts stored in RustFS with a SHA-256
+fingerprint (proof of spending). UI in French.
 
 ENET'Com Sfax, 2e année IDSD, module *Développement Web Dynamique* (2026 – 2027).
 Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Data model: [`docs/erd.png`](docs/erd.png)
+
+## Features (cahier des charges)
+
+| Ref. | Feature                                                                              | Where                                                              |
+| ---- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| F1   | Sign-up, login, logout; Argon2id; sessions in DB, HttpOnly cookie; USER / ADMIN      | `/inscription`, `/connexion`, `/admin/utilisateurs`, `lib/auth.ts` |
+| F2   | Transactions CRUD                                                                    | `/transactions`, `lib/services/transactions.ts`                    |
+| F3   | Categories (name, colour)                                                            | `/categories`, `lib/services/categories.ts`                        |
+| F4   | Savings goals with progress                                                          | `/objectifs`, `lib/services/goals.ts`                              |
+| F5   | Dashboard: KPIs, 6-month trend, spending by category (drill-down, table alternative) | `/tableau-de-bord`, `lib/services/analytics.ts`                    |
+| F6   | Search, filters, pagination; REST API documented with OpenAPI                        | `/transactions?q=…`, `/api/v1/*`, `/api-docs`                      |
+| +    | CSV export (formula-injection safe, UTF-8 BOM)                                       | "Exporter en CSV" on `/transactions`                               |
+| +    | Receipts in RustFS: SHA-256, owner-only viewing, integrity check, soft delete        | transaction edit page, `lib/services/receipts.ts`                  |
+
+Database dump for the submission: `pnpm db:dump` writes `database/budgethero.sql`.
 
 ## Architecture
 
@@ -44,7 +59,7 @@ pnpm dev                          # http://localhost:3000
 Check the wiring: `curl localhost:3000/api/health/ready` should return `{"status":"ok","db":"ok","storage":"ok",...}`.
 The RustFS console is at http://localhost:9001 (credentials: `RUSTFS_ACCESS_KEY` / `RUSTFS_SECRET_KEY` in `.env`).
 
-Useful commands: `pnpm stack:logs`, `pnpm stack:down`, `pnpm stack:reset` (also deletes volumes), `pnpm db:psql`,
+Useful commands: `pnpm db:dump`, `pnpm stack:logs`, `pnpm stack:down`, `pnpm stack:reset` (also deletes volumes), `pnpm db:psql`,
 `pnpm db:studio`, `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
 ### Fully containerised run (demo)
