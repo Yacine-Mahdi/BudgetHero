@@ -24,11 +24,19 @@ function shortMonth(month: string) {
 export function TrendChart({ data }: { data: { month: string; income: number; expense: number }[] }) {
   return (
     <ChartContainer config={config} className="aspect-auto h-64 w-full">
-      <LineChart data={data} margin={{ left: 4, right: 12, top: 8 }}>
+      {/* No keyboard layer: the "Voir les données" table under the chart gives the same values. */}
+      <LineChart accessibilityLayer={false} data={data} margin={{ left: 4, right: 12, top: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis dataKey="month" tickFormatter={shortMonth} tickLine={false} axisLine={false} />
-        {/* Ticks in whole dinars; the data stays in millimes. */}
-        <YAxis tickFormatter={(v: number) => String(Math.round(v / 1000))} tickLine={false} axisLine={false} width={48} />
+        {/* Ticks in whole dinars; the data stays in millimes. The axis goes up to at least 100 DT,
+            so a month without data shows 0 to 100 instead of five ticks that all read "0". */}
+        <YAxis
+          domain={[0, (dataMax: number) => Math.max(dataMax, 100_000)]}
+          tickFormatter={(v: number) => String(Math.round(v / 1000))}
+          tickLine={false}
+          axisLine={false}
+          width={48}
+        />
         <ChartTooltip
           content={
             <ChartTooltipContent
