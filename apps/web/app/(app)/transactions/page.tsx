@@ -81,7 +81,7 @@ export default async function TransactionsPage({
                 </span>
               </Link>
               <div className="flex flex-col items-end">
-                <span className={`text-sm whitespace-nowrap ${item.kind === "INCOME" ? "text-green-700" : ""}`}>
+                <span className={`text-sm whitespace-nowrap ${item.kind === "INCOME" ? "text-income" : ""}`}>
                   {item.kind === "INCOME" ? "+" : "−"} {formatTnd(item.amountMillimes)}
                 </span>
                 <DeleteForm
@@ -136,7 +136,7 @@ export default async function TransactionsPage({
                     </span>
                   </TableCell>
                   <TableCell
-                    className={`text-right whitespace-nowrap ${item.kind === "INCOME" ? "text-green-700" : ""}`}
+                    className={`text-right whitespace-nowrap ${item.kind === "INCOME" ? "text-income" : ""}`}
                   >
                     {item.kind === "INCOME" ? "+" : "−"} {formatTnd(item.amountMillimes)}
                   </TableCell>

@@ -45,9 +45,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const to = toIsoDate(new Date(end.getTime() - 86_400_000)); // last day of the month
 
   const kpis = [
-    { label: "Revenus", value: totals.income, className: "text-green-700" },
-    { label: "Dépenses", value: totals.expense, className: "text-red-700" },
-    { label: "Solde", value: totals.balance, className: totals.balance < 0 ? "text-red-700" : "" },
+    { label: "Revenus", value: totals.income, className: "text-income" },
+    { label: "Dépenses", value: totals.expense, className: "text-expense" },
+    { label: "Solde", value: totals.balance, className: totals.balance < 0 ? "text-expense" : "" },
   ];
 
   return (
