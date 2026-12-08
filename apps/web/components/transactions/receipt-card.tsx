@@ -61,7 +61,7 @@ export function ReceiptCard({
                 </Button>
               </form>
             </div>
-            {verifyState.message && <p className="text-green-700">{verifyState.message}</p>}
+            {verifyState.message && <p className="text-income">{verifyState.message}</p>}
             <FormError message={verifyState.error ?? removeState.error} />
           </div>
         ) : (

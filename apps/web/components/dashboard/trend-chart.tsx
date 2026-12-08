@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/chart";
 
 const config = {
-  income: { label: "Revenus", color: "#16a34a" },
-  expense: { label: "Dépenses", color: "#dc2626" },
+  income: { label: "Revenus", color: "var(--income)" },
+  expense: { label: "Dépenses", color: "var(--expense)" },
 } satisfies ChartConfig;
 
 /** "2026-12" -> "déc." */
