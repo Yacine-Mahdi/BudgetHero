@@ -1,0 +1,107 @@
+import Link from "next/link";
+import { formatTnd, transactionFilter } from "@budgethero/validation";
+import { DeleteForm } from "@/components/forms/delete-form";
+import { Pagination } from "@/components/pagination";
+import { Filters } from "@/components/transactions/filters";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { formatDate } from "@/lib/format";
+import { listCategories } from "@/lib/services/categories";
+import { listTransactions } from "@/lib/services/transactions";
+import { requireUser } from "@/lib/session";
+import { deleteTransactionAction } from "./actions";
+
+export default async function TransactionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const user = await requireUser();
+  const params = await searchParams;
+  // Bad URL values fall back to "no filter" instead of failing the whole page.
+  const filter = transactionFilter.parse(params);
+  const [{ items, total, page, pageCount }, categories] = await Promise.all([
+    listTransactions(user.id, filter),
+    listCategories(user.id),
+  ]);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Transactions</h1>
+        <Button asChild>
+          <Link href="/transactions/nouvelle">Nouvelle transaction</Link>
+        </Button>
+      </div>
+
+      <Filters filter={filter} categories={categories} />
+
+      <p className="text-sm text-muted-foreground">
+        {total} transaction{total === 1 ? "" : "s"}
+      </p>
+
+      <div className="overflow-x-auto rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Date</TableHead>
+              <TableHead>Catégorie</TableHead>
+              <TableHead>Commerçant / note</TableHead>
+              <TableHead className="text-right">Montant</TableHead>
+              <TableHead>Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={5} className="text-muted-foreground">
+                  Aucune transaction trouvée.
+                </TableCell>
+              </TableRow>
+            ) : (
+              items.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="whitespace-nowrap">{formatDate(item.occurredOn)}</TableCell>
+                  <TableCell>
+                    <span className="flex items-center gap-2">
+                      <span
+                        aria-hidden
+                        className="size-3 rounded-full"
+                        style={{ backgroundColor: item.category.color }}
+                      />
+                      {item.category.name}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <span className="block max-w-64 truncate">
+                      {[item.merchant, item.note].filter(Boolean).join(" · ")}
+                    </span>
+                  </TableCell>
+                  <TableCell
+                    className={`text-right whitespace-nowrap ${item.kind === "INCOME" ? "text-green-700" : ""}`}
+                  >
+                    {item.kind === "INCOME" ? "+" : "−"} {formatTnd(item.amountMillimes)}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <Button asChild variant="ghost" size="sm">
+                        <Link href={`/transactions/${item.id}`}>Modifier</Link>
+                      </Button>
+                      <DeleteForm
+                        id={item.id}
+                        action={deleteTransactionAction}
+                        confirmText={`Supprimer la transaction du ${formatDate(item.occurredOn)} ?`}
+                      />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      <Pagination page={page} pageCount={pageCount} searchParams={params} />
+    </div>
+  );
+}
