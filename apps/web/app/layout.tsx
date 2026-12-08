@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "BudgetHero", template: "%s · BudgetHero" },
-  description: "Suivi de budget étudiant avec justificatifs vérifiables et conseiller financier IA.",
+  description: "Suivi de budget étudiant en dinars tunisiens : transactions, catégories et objectifs d'épargne.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
