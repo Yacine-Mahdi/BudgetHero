@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Paperclip } from "lucide-react";
 import { formatTnd, transactionFilter } from "@budgethero/validation";
 import { DeleteForm } from "@/components/forms/delete-form";
 import { Pagination } from "@/components/pagination";
@@ -92,6 +93,9 @@ export default async function TransactionsPage({
                   </TableCell>
                   <TableCell>
                     <span className="block max-w-64 truncate">
+                      {item.receiptId && (
+                        <Paperclip className="mr-1 inline size-3.5" aria-label="Justificatif joint" />
+                      )}
                       {[item.merchant, item.note].filter(Boolean).join(" · ")}
                     </span>
                   </TableCell>
