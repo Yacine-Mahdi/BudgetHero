@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryForm } from "@/components/categories/category-form";
 import { DeleteForm } from "@/components/forms/delete-form";
@@ -7,6 +8,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { listCategories } from "@/lib/services/categories";
 import { requireUser } from "@/lib/session";
 import { createCategoryAction, deleteCategoryAction } from "./actions";
+
+export const metadata: Metadata = { title: "Catégories" };
 
 export default async function CategoriesPage() {
   const user = await requireUser();

@@ -49,7 +49,9 @@ export function SignInForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Connexion</CardTitle>
+        <CardTitle>
+          <h1>Connexion</h1>
+        </CardTitle>
         <CardDescription>Accédez à votre budget.</CardDescription>
       </CardHeader>
       <CardContent>

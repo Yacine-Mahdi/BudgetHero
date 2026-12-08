@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GoalForm } from "@/components/goals/goal-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,6 +6,8 @@ import { millimesToInput, toIsoDate } from "@/lib/format";
 import { getGoal } from "@/lib/services/goals";
 import { requireUser } from "@/lib/session";
 import { updateGoalAction } from "../actions";
+
+export const metadata: Metadata = { title: "Modifier l'objectif" };
 
 export default async function EditGoalPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
@@ -17,7 +20,9 @@ export default async function EditGoalPage({ params }: { params: Promise<{ id: s
     <div className="mx-auto max-w-2xl space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>{"Modifier l'objectif"}</CardTitle>
+          <CardTitle>
+            <h1>{"Modifier l'objectif"}</h1>
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <GoalForm

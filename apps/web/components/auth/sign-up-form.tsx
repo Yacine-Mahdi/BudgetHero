@@ -53,7 +53,9 @@ export function SignUpForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Inscription</CardTitle>
+        <CardTitle>
+          <h1>Inscription</h1>
+        </CardTitle>
         <CardDescription>Créez votre compte BudgetHero.</CardDescription>
       </CardHeader>
       <CardContent>

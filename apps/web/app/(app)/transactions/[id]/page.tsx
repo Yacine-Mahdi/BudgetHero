@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReceiptCard } from "@/components/transactions/receipt-card";
 import { TransactionForm } from "@/components/transactions/transaction-form";
@@ -8,6 +9,8 @@ import { getReceipt } from "@/lib/services/receipts";
 import { getTransaction } from "@/lib/services/transactions";
 import { requireUser } from "@/lib/session";
 import { updateTransactionAction } from "../actions";
+
+export const metadata: Metadata = { title: "Modifier la transaction" };
 
 export default async function EditTransactionPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
@@ -24,7 +27,9 @@ export default async function EditTransactionPage({ params }: { params: Promise<
     <div className="mx-auto max-w-2xl space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Modifier la transaction</CardTitle>
+          <CardTitle>
+            <h1>Modifier la transaction</h1>
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <TransactionForm
